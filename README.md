@@ -1,6 +1,6 @@
 # My Blog
 
-个人博客与作品集。计划用 Journal 发布文章，Gallery 展示摄影，Garden 整理笔记，About 介绍作者。
+个人博客与作品集。计划用 Journal 发布文章，Gallery 展示摄影，Garden 整理笔记，About 介绍作者endlernal。
 
 ## 设计参考
 
