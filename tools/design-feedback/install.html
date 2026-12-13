@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avalon · 设计反馈</title>
+<style>
+body{background:#f4f1ef;color:#243d53;font:16px/1.8 system-ui,sans-serif;max-width:670px;padding:6vh 24px;margin:auto}h1{font:normal clamp(40px,7vw,62px)/1.12 Georgia,serif;margin:16px 0 24px;color:#22212b}h2{font:600 21px/1.4 "Songti SC",serif;margin-top:34px}a{color:inherit;text-underline-offset:.25em}.download{display:inline-block;border-radius:40px;background:#304f68;color:white;padding:10px 24px;text-decoration:none}small{letter-spacing:.13em}strong{color:#22212b}code{background:#e6e4e0;padding:.16em .32em}li{margin-bottom:10px}ol{padding-left:1.45em}hr{margin:30px 0;border:0;border-top:1px solid #cdc8c2}footer{font-size:14px}
+</style>
+<small>AVALON　/　CHROME DEVTOOLS　·　0.1.1</small>
+<h1>Design Feedback</h1>
+<p>打开「整个页面」取样，一次调整导航、照片和正文，再勾选想保留的 CSS 改动。</p>
+<a class="download" href="/__feedback/avalon.zip" download>下载 Chrome 扩展 0.1.1 ↓</a>
+　<a href="/__feedback/preview.png">查看面板示例</a>
+<h2>从旧版更新</h2>
+<p>先保存或导出未提交的记录。解压后，用新文件替换原扩展目录里的对应文件。在 <code>chrome://extensions</code> 找到 Avalon，点击「重新加载」，再关闭并重开 DevTools。</p>
+<h2>首次安装</h2>
+<ol>
+<li>解压下载的 ZIP，将文件夹保存在电脑上。</li>
+<li>打开 <code>chrome://extensions</code>，开启右上角的「开发者模式」，点击「加载已解压的扩展程序」，选择含 manifest.json 的文件夹。</li>
+<li>打开 <a href="/avalon">Avalon 花园</a>，关闭并重新打开 DevTools。进入顶部的 <strong>Avalon</strong> 标签，窗口较窄时可在 » 下找到。</li>
+</ol>
+<h2>试一次整页取样</h2>
+<ol>
+<li>固定窗口尺寸。在 Avalon 面板保留默认的「整个页面」，点「开始取样」，无需预选元素。</li>
+<li>在 Elements 的 Styles 中找到中文标签规则 <code>.nav-section [lang="zh-CN"]</code>，将桌面字号临时调到 14px 并回车，或在窄屏试试 12px。</li>
+<li>再选一张照片，试调 <code>filter: grayscale(1)</code>。回到 Avalon 结束取样，查看声明和计算值变化。勾选需要保留的项，填写范围和批注。第一次可以选择「仅供讨论」。</li>
+<li>点「保存到 Oracle」，收到 AV 编号后将交接语发给 Codex。刷新网页即可撤销普通的临时样式。</li>
+</ol>
+<p>只想跟踪某一块时，先在 Elements 选中容器，再选「选中元素及其子元素」或「仅选中元素」。保留的「双语导航」预设可以同时预览三个菜单的排版。</p>
+<hr>
+<footer>仅支持桌面 Chrome 的 http://oracle:3166。记录只在 DevTools 开启期间留在内存中，关闭前请保存或导出。按间隔取样，覆盖主文档内最多 1500 个元素的常用 CSS 属性。极短变化、动态内容、跨域样式、伪元素、Shadow DOM 和内嵌文档可能遗漏。保存不会改写博客或自动启动 Codex。请先检查局部截图是否包含隐私信息。</footer>
+</html>

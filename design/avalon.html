@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Avalon · 图注试排</title>
+    <style>
+      @font-face { font-family: Inter; src: url('../src/assets/archive/inter.woff2') }
+      @font-face { font-family: Bodoni; src: url('../src/assets/archive/bodoni-bold.woff2') }
+      :root { color: #243d53; background: #f4f1ef; font: 16px/1.6 Inter, system-ui, sans-serif }
+      * { box-sizing: border-box }
+      body { margin: 0; padding: 5vh 4vw }
+      main { max-width: 1080px; margin: auto; display: grid; grid-template-columns: minmax(0,668px) minmax(285px,1fr); gap: 5%; align-items: center }
+      header { max-width: 1080px; margin: 0 auto 36px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #cbc5c1; padding-bottom: 14px }
+      header strong { font: 26px Bodoni, serif }
+      figure { margin: 0 }
+      .photo { position: relative; aspect-ratio: 4/3; border-radius: 13px; overflow: hidden; box-shadow: 0 6px 15px #27181030;
+        background: linear-gradient(transparent 43%, #14213657 79%, #10192861), linear-gradient(#edd6c621,#edd6c621), url('../src/assets/city.png') center/cover }
+      .photo::before { content: ''; position: absolute; top: 5%; left: 4%; width: 14px; height: 14px; background: #f4f1ef; border: 4px solid #b9ab92; outline: 1px solid white; box-shadow: 0 2px 3px #0003; border-radius: 50% }
+      .title { position: absolute; bottom: 8%; left: 5.4%; font: clamp(28px, 4.4vw, 53px) Bodoni, serif; color: #fffafa70; -webkit-text-stroke: 1px white }
+      button, input, textarea { color: inherit; font: inherit }
+      button { padding: 0; border: 0; background: none; cursor: pointer }
+      .marks { position: absolute; right: 5%; bottom: 6%; display: flex }
+      .marks button { width: 33px; height: 44px }
+      .marks button::before { content: ''; display: block; margin: auto; width: 27px; height: 4px; background: #fff8; box-shadow: 0 1px 3px #10192866; border-radius: 4px }
+      .marks [aria-pressed="true"]::before { background: white }
+      figcaption { display: flex; align-items: center; gap: 13px; margin-top: 22px; padding-left: 13px; border-left: 1px solid #bcb3ad }
+      time { font-weight: 500; white-space: nowrap }
+      #caption { font: 17px/30px 'Songti SC', 'Noto Serif CJK SC', serif; letter-spacing: 1px; display: -webkit-box; max-width: 269px; text-align: left; overflow-wrap: anywhere }
+      #caption[aria-expanded="false"] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block }
+      a { font: 17px Georgia, serif; color: inherit; text-decoration: none; margin-left: auto; white-space: nowrap }
+      h1 { font: 28px/1.45 'Songti SC', serif; margin: 0 0 20px }
+      p, small { font-size: 13px; color: #52636d }
+      .tabs { display: flex; gap: 10px }
+      .tabs button { padding: 6px 16px; border: 1px solid #c2bcb5; border-radius: 20px; font-size: 14px }
+      .tabs [aria-pressed="true"] { color: white; border-color: #355670; background: #355670 }
+      label { display: block; margin: 24px 0 7px; font-size: 14px }
+      input, textarea { width: 100%; background: #fffaf780; border: 1px solid #d8d1ca; padding: 10px; border-radius: 6px }
+      textarea { resize: vertical }
+      @media(max-width:850px){ main { max-width:668px; grid-template-columns:minmax(0,1fr); gap:35px } header { max-width:668px } }
+      @media(max-width:520px){ figcaption { gap:7px; padding-left:6px } time, a { font-size:13px } #caption { font-size:15px } .marks button { width: 25px } .marks button::before { width:20px } .marks { bottom:2% } }
+    </style>
+  </head>
+  <body>
+    <header><strong>Avalon</strong><small>Visual Diary &nbsp; / &nbsp; 图注试排</small></header>
+    <main>
+      <figure>
+        <div class="photo" role="group" aria-label="城市暮色，切换时间样例">
+          <span class="title">Visual Diary</span>
+          <div class="marks">
+            <button aria-label="当天样例"></button><button aria-label="今年样例"></button><button aria-label="往年样例"></button>
+          </div>
+        </div>
+        <figcaption>
+          <time aria-live="polite"></time><span>·</span>
+          <button id="caption" aria-expanded="false"></button>
+          <a href="/gallery">More 更多 ↗</a>
+        </figcaption>
+      </figure>
+      <section>
+        <h1>照片下的时间与文字</h1>
+        <div class="tabs">
+          <button>当天</button><button>今年</button><button>往年</button>
+        </div>
+        <label for="date">拍摄时间</label>
+        <input type="datetime-local" id="date" required>
+        <label for="copy">图注原文 · <output></output> 字</label>
+        <textarea id="copy" rows="3" maxlength="500">暮色落在塔尖，远处的窗户一扇接一扇亮起来</textarea>
+        <p>点图下注释可展开或收起全文。三组样例使用同一张照片，时间按浏览器所在时区显示。</p>
+      </section>
+    </main>
+    <script type="module">
+      const pad = n => String(n).padStart(2, '0')
+      const month = new Intl.DateTimeFormat('en-US', { month: 'short' })
+      const inputValue = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+      function formatStamp(date, now) {
+        if (date.getFullYear() !== now.getFullYear())
+          return `${date.getFullYear()}/${month.format(date)}`
+        if (date.getMonth() !== now.getMonth() || date.getDate() !== now.getDate())
+          return `${month.format(date)} ${date.getDate()}`
+        return `${pad(date.getHours())}:${pad(date.getMinutes())}`
+      }
+      const time = document.querySelector('time')
+      const input = document.querySelector('#date')
+      const caption = document.querySelector('#caption')
+      const copy = document.querySelector('#copy')
+      const options = [...document.querySelectorAll('.tabs button, .marks button')]
+      function updateTime() {
+        const now = new Date()
+        const d = new Date(input.value)
+        input.max = inputValue(now)
+        const jan1 = now.getMonth() === 0 && now.getDate() === 1
+        const valid = input.validity.valid && Number.isFinite(d.getTime())
+        const state = !valid ? -1 : d.getFullYear() !== now.getFullYear() ? 2 : d.toDateString() === now.toDateString() ? 0 : 1
+        options.forEach((b,i) => {
+          b.setAttribute('aria-pressed', i%3 === state)
+          b.disabled = i%3 === 1 && jan1
+          b.title = b.disabled ? '元旦当天还没有同年的往日记录' : ''
+        })
+        time.dateTime = valid ? d.toISOString() : ''
+        time.textContent = valid ? formatStamp(d,now) : '—'
+        time.title = valid ? d.toLocaleString('zh-CN') : ''
+      }
+      function choose(i) {
+        const now = new Date()
+        const y = now.getFullYear()
+        const earlier = new Date(y, 10, 28, 14, 30)
+        const yesterday = new Date(y,now.getMonth(),now.getDate()-1,14,30)
+        const samples = [now, earlier < yesterday ? earlier : yesterday, new Date(y-1,11,12,14,30)]
+        input.value = inputValue(samples[i])
+        updateTime()
+      }
+      function updateCopy() {
+        const text = copy.value.replace(/\s+/g,' ').trim()
+        caption.textContent = text
+        caption.title = text
+        caption.setAttribute('aria-expanded','false')
+        document.querySelector('output').textContent = [...text].length
+      }
+      options.forEach((b,i) => b.onclick = () => choose(i%3))
+      input.oninput = updateTime
+      copy.oninput = updateCopy
+      caption.onclick = () => caption.setAttribute('aria-expanded',caption.getAttribute('aria-expanded') !== 'true')
+      choose(new Date().toDateString() === new Date(new Date().getFullYear(),0,1).toDateString() ? 0 : 1)
+      updateCopy()
+      setInterval(updateTime,1000)
+      document.addEventListener('visibilitychange',updateTime)
+    </script>
+  </body>
+</html>

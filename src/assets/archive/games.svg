@@ -1,0 +1,30 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="39" height="27" viewBox="0 0 39 27" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Component 1">
+<g id="Rectangle 55">
+<use xlink:href="#stroke0_0_32" fill="#F4F1F0"/>
+<mask id="stroke1_0_32" fill="white">
+<use xlink:href="#stroke0_0_32"/>
+</mask>
+<path d="M29.471 24.6832C22.7296 23.0442 15.6534 23.0629 8.92523 24.7552C4.56726 25.8513 0.434209 22.3105 0.84852 17.836L1.9881 5.52851C2.27701 2.40831 4.91834 0.0358765 8.05155 0.0823581L29.9147 0.406702C32.8488 0.450229 35.3209 2.60954 35.7586 5.51111L37.5426 17.338C38.2381 21.949 34.002 25.7848 29.471 24.6832Z" stroke-width="4" stroke="#335874" mask="url(#stroke1_0_32)"/>
+</g>
+<path id="Vector 17" d="M6.5 11.0893H17.5" stroke-width="2" stroke-linecap="round" stroke="#335874"/>
+<path id="Vector 18" d="M12 16.3929V5.78571" stroke-width="2" stroke-linecap="round" stroke="#335874"/>
+<g id="Ellipse 7">
+<ellipse cx="22" cy="17.3571" rx="2" ry="1.92857" fill="#335874"/>
+<mask id="stroke2_0_32" fill="white">
+<path d="M24 17.3571C24 18.4223 23.1046 19.2857 22 19.2857C20.8954 19.2857 20 18.4223 20 17.3571C20 16.292 20.8954 15.4286 22 15.4286C23.1046 15.4286 24 16.292 24 17.3571Z"/>
+</mask>
+<ellipse cx="22" cy="17.3571" rx="2" ry="1.92857" stroke-width="2" stroke="#335874" mask="url(#stroke2_0_32)"/>
+</g>
+<g id="Ellipse 8">
+<ellipse cx="27" cy="8.67857" rx="2" ry="1.92857" fill="#335874"/>
+<mask id="stroke3_0_32" fill="white">
+<path d="M29 8.67857C29 9.74369 28.1046 10.6071 27 10.6071C25.8954 10.6071 25 9.74369 25 8.67857C25 7.61345 25.8954 6.75 27 6.75C28.1046 6.75 29 7.61345 29 8.67857Z"/>
+</mask>
+<ellipse cx="27" cy="8.67857" rx="2" ry="1.92857" stroke-width="2" stroke="#335874" mask="url(#stroke3_0_32)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_32" d="M1.9881 5.52851C2.27701 2.40831 4.91834 0.0358765 8.05155 0.0823581L29.9147 0.406702C32.8488 0.450229 35.3209 2.60954 35.7586 5.51111L37.5426 17.338C38.2381 21.949 34.002 25.7848 29.471 24.6832C22.7296 23.0442 15.6534 23.0629 8.92523 24.7552C4.56726 25.8513 0.434209 22.3105 0.84852 17.836L1.9881 5.52851Z"/>
+</defs>
+</svg>

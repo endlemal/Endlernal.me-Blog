@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="/favicon.svg">
+  <title>Design Feedback · Avalon 0.2 交互原型</title>
+</head>
+<body style="margin:0">
+  <div id="prototype"></div>
+  <script type="module">
+    import { createApp } from 'vue'
+    import 'virtual:uno.css'
+    import Studio from './feedback/Studio.vue'
+    import './feedback/studio.css'
+    createApp(Studio).mount('#prototype')
+  </script>
+</body>
+</html>

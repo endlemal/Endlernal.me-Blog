@@ -1,0 +1,61 @@
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+:root { color-scheme:light; --bg:#f7f5f2; --paper:#fff; --ink:#203948; --blue:#305571; --muted:#586b78; --line:#d5dbdd; --tint:#e8eef0; --warn:#92461c }
+@media (prefers-color-scheme:dark) {
+  :root { color-scheme:dark; --bg:#17212b; --paper:#202e39; --ink:#f4f1ef; --blue:#b6d1e5; --muted:#adc1cc; --line:#40505d; --tint:#293c4a; --warn:#ffc19d }
+}
+body { margin:0; background:var(--bg); color:var(--ink); font:13px/1.6 system-ui,sans-serif; accent-color:var(--blue) }
+header,.brand,#actions,.buttons,.headline,.selection { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+header,.headline { justify-content:space-between }
+header { border-bottom:1px solid var(--line); padding:10px 18px; color:var(--blue) }
+.brand strong { font:600 21px Georgia,serif }
+#state { font-size:12px; color:var(--muted) }
+#state.live::before { content:""; display:inline-block; background:#449a80; border-radius:50%; width:7px; height:7px; margin-right:6px }
+main { max-width:1040px; margin:auto; padding:14px 18px 24px }
+h1 { font:500 21px/1.4 "Songti SC",serif }
+h2 { margin:0; font-size:15px }
+p { margin:7px 0 12px; color:var(--muted); overflow-wrap:anywhere }
+#alert { color:var(--warn); border-left:2px solid; padding-left:10px }
+button,select,textarea { background:var(--paper); border:1px solid var(--line); color:inherit; padding:7px 11px; border-radius:6px; font:inherit }
+button,select,summary,input { cursor:pointer }
+button:hover,select:hover { border-color:var(--blue) }
+.primary { background:var(--blue); border-color:var(--blue); color:var(--paper); font-weight:600 }
+button:disabled { opacity:.5; cursor:default }
+#empty,#receipt { margin:20px auto; max-width:480px; text-align:center }
+#workspace { display:grid; grid-template-columns:minmax(0,1.64fr) minmax(250px,1fr); gap:20px }
+section,aside { min-width:0 }
+aside label { display:block; font-weight:500; margin-bottom:11px }
+aside select,textarea { display:block; width:100%; margin-top:5px; font-weight:400; resize:vertical }
+.file { position:relative; padding:8px 10px; font-size:12px; color:var(--muted); text-align:center; border:1px dashed var(--line); border-radius:6px }
+.file:focus-within,.file:hover { outline:1px solid var(--blue) }
+.file input { position:absolute; inset:0; width:100%; height:100%; opacity:0 }
+#preview { width:auto; max-width:100%; max-height:130px; display:block }
+.buttons { margin-top:12px; gap:6px }
+#help,#count,#context { font-size:12px; color:var(--muted) }
+.change { display:grid; grid-template-columns:18px minmax(0,1fr); align-items:start; gap:2px 7px; padding:9px 10px; margin-bottom:7px; border:1px solid var(--line); border-radius:7px; background:var(--paper); overflow-wrap:anywhere; cursor:pointer }
+.change input { grid-column:1; grid-row:1; margin:4px 0 }
+.change > :not(input) { grid-column:2 }
+.comparison { display:grid; gap:7px; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); margin:10px 0 }
+.comparison > div { padding:6px 9px 11px; border:1px solid var(--line); border-radius:7px; background:var(--paper); overflow:auto }
+.comparison > div:last-child { background:var(--tint) }
+.comparison nav { display:flex; gap:13px; justify-content:safe center; align-items:center; margin-top:6px }
+.comparison span { display:grid; justify-items:center }
+.comparison small { font:12px "Songti SC","Noto Serif CJK SC",serif }
+.comparison b { font-weight:400 }
+.comparison label { font-size:11px; color:var(--muted) }
+.change small,details p { font-size:12px; color:var(--muted) }
+.change b,code { font:600 13px/1.6 ui-monospace,monospace }
+.change em { font-style:normal; color:var(--blue); font-weight:650; background:var(--tint); border-radius:4px; padding:1px 5px }
+details { margin:10px 0; border-top:1px solid var(--line); padding-top:9px; overflow-wrap:anywhere }
+summary { color:var(--blue); margin-bottom:7px }
+#history p { font:12px/1.6 ui-monospace,monospace }
+#receipt code { display:block; margin:12px; font-size:20px; letter-spacing:.06em }
+#receipt button { margin-top:12px }
+@media (max-width:680px) { #workspace { grid-template-columns:1fr } main,header { padding:12px } #actions { gap:6px } }
+.group { margin:10px 0 14px; overflow-wrap:anywhere }
+.group strong,.group small { display:block; font-size:12px }
+.group strong { font-family:ui-monospace,monospace; font-weight:500 }
+.group small { color:var(--muted); margin:2px 0 6px }
+.group .change { margin-bottom:4px; padding:7px 10px }
+.selection button { font-size:12px; padding:3px 7px }
+#limit { color:var(--warn) }

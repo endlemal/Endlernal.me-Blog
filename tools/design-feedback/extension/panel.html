@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Avalon · 设计反馈</title>
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 54 54" width="32" height="32" aria-hidden="true"><path d="M5 32C19 31 41 19 34 13C26 6 8 34 19 40C27 45 40 36 49 25M10 47L43 39" stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round"/></svg><strong>Avalon</strong><span>设计反馈</span></div>
+    <span id="state">尚未取样</span>
+  </header>
+  <main>
+    <div id="actions">
+      <select id="target" aria-label="取样区域"><option value="page">整个页面</option><option value="tree">选中元素及其子元素</option><option value="selected">仅选中元素</option><option value="nav">双语导航</option></select>
+      <button id="start" class="primary">开始取样</button>
+      <button id="stop" hidden>结束取样</button>
+      <button id="reset" hidden>重新开始</button>
+    </div>
+    <p id="context">在 oracle:3166 开始取样后，去 Elements 调整样式。</p>
+    <p id="alert" role="alert" hidden></p>
+    <div id="empty">
+      <h1 id="heading"></h1>
+      <p id="hint"></p>
+      <p>本机取样 · 只在保存时提交勾选的样式、取样条件、批注和可选图片。</p>
+    </div>
+    <div id="workspace" hidden>
+      <section>
+        <div class="headline"><h2>样式对照</h2><div class="selection"><span id="count"></span><button id="uncheck" hidden>清空勾选</button></div></div>
+        <div class="comparison" id="comparison" hidden></div>
+        <p id="status" aria-live="polite"></p>
+        <div id="rows"></div>
+        <button id="moreRules" hidden>显示更多声明</button>
+        <details id="computed"><summary id="computedTitle">计算值</summary>
+          <p>这些数值可能由其他规则引起，也可能来自窗口变化。仅在需要时勾选。</p>
+          <div id="derived"></div><button id="moreComputed" hidden>显示更多计算值</button>
+        </details>
+        <details><summary id="historyTitle">取样历史</summary><div id="history"></div></details>
+      </section>
+      <aside>
+        <label>期望范围<select id="scope"><option>按所选规则</option><option>全站导航</option><option>仅桌面</option><option>仅手机</option><option>仅此元素</option><option>仅供讨论</option></select></label>
+        <label>给 Codex 的批注<textarea id="note" rows="3" maxlength="1200" placeholder="例如，只改桌面中文字号，保留间距和图标。"></textarea></label>
+        <label class="file">＋ 添加局部截图 · PNG ≤ 1 MB<input id="file" type="file" accept="image/png"></label>
+        <img id="preview" alt="将附上的局部截图" hidden><button id="detach" hidden>移除截图</button>
+        <div class="buttons"><button id="export">导出 JSON</button><button class="primary" id="save">保存到 Oracle</button></div>
+        <p id="limit" hidden>一次最多提交 120 项，请减少勾选或导出 JSON。</p><p id="help">只保存选中的差异及其取样历史。保存不会改动源码。</p>
+      </aside>
+    </div>
+    <div id="receipt" hidden><h2>已保存到 Oracle</h2><code id="number"></code><p>把下面这句话发给 Codex 即可继续。你也可以直接告诉它你希望怎么改。</p><textarea id="message" readonly rows="3"></textarea><button id="copy" class="primary">复制交接语</button></div>
+  </main>
+</body>
+</html>

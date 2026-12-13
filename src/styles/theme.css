@@ -1,0 +1,36 @@
+/* Shared by the reading layout and Avalon, including the first SSG paint. */
+html {
+  color-scheme: light;
+  --paper: #f4f1ef;
+  --panel: #f8f5f2;
+  --ink: #22212b;
+  --blue: #355670;
+  --caption: #243d53;
+  --muted: #586775;
+  --line: #c4bbb6;
+  --button: #304f68;
+  --button-hover: #233f56;
+  --selection: #cddde7;
+  --branch: #718da3;
+  --veil: #0e151ff0;
+  background: var(--paper);
+  color: var(--blue);
+  accent-color: var(--blue);
+}
+
+html.dark {
+  color-scheme: dark;
+  --paper: #17212b;
+  --panel: #212e3a;
+  --ink: #f4f1ef;
+  --blue: #b6d1e5;
+  --caption: #d1e0eb;
+  --muted: #a1b3c1;
+  --line: #4f606d;
+  --button: #436682;
+  --button-hover: #527693;
+  --selection: #385872;
+}
+
+::selection { background: var(--selection); color: var(--ink) }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px }

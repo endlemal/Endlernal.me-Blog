@@ -1,0 +1,35 @@
+{
+  "name": "my-blog",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@12.25.1",
+  "scripts": {
+    "dev": "vite",
+    "feedback": "node tools/design-feedback/read.mjs",
+    "test:feedback": "node --test tools/design-feedback/checks.mjs",
+    "build": "vite-ssg build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@unhead/vue": "3.5.5",
+    "@vueuse/core": "15.1.0",
+    "vue": "3.5.46",
+    "vue-router": "5.6.0"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "10.0.0",
+    "@iconify-json/lucide": "1.2.166",
+    "@types/node": "26.6.11",
+    "@vitejs/plugin-vue": "6.0.11",
+    "eslint": "10.16.0",
+    "gray-matter": "4.0.3",
+    "typescript": "6.0.3",
+    "unocss": "66.13.0",
+    "unplugin-vue-markdown": "32.1.1",
+    "vite": "8.4.0",
+    "vite-ssg": "29.0.0",
+    "vue-tsc": "3.4.1"
+  }
+}
