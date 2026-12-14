@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390">
+  <defs>
+    <linearGradient id="bar1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="bar2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="bar3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="948" height="378" rx="20" fill="#090d16" fill-opacity="0.88" stroke="#164e63" stroke-width="1.5"/>
+
+  <!-- Card 1: 1700% TTS speedup -->
+  <rect x="34" y="30" width="892" height="98" rx="14" fill="#042f2e" fill-opacity="0.45" stroke="#0f766e" stroke-width="1.2"/>
+  <text x="58" y="62" fill="#5eead4" font-family="system-ui, sans-serif" font-size="15" font-weight="600">案例 01 · 80M 原生 TTS 模型周末自优化</text>
+  <text x="58" y="88" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13.5">锁定清晰自动化 WER 评测脚本 → AI 连续迭代上千次，WER 不回退</text>
+  <rect x="58" y="102" width="590" height="12" rx="6" fill="#0f172a"/>
+  <rect x="58" y="102" width="540" height="12" rx="6" fill="url(#bar1)"/>
+  <text x="900" y="80" text-anchor="end" fill="#34d399" font-family="ui-monospace, monospace" font-size="38" font-weight="800">+1700%</text>
+  <text x="900" y="106" text-anchor="end" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">仅用 2 天（一个周末）</text>
+
+  <!-- Card 2: Kimi K3.1 optimizes Kimi K3.1 -->
+  <rect x="34" y="146" width="892" height="98" rx="14" fill="#0c2a42" fill-opacity="0.5" stroke="#0369a1" stroke-width="1.2"/>
+  <text x="58" y="178" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="15" font-weight="600">案例 02 · 用 Kimi K3.1 优化 Kimi K3.1（B300 推理引擎）</text>
+  <text x="58" y="204" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13.5">像「向阿拉丁神灯许愿：再给我三个愿望」——越跑越快的无穷许愿机</text>
+  <rect x="58" y="218" width="590" height="12" rx="6" fill="#0f172a"/>
+  <rect x="58" y="218" width="470" height="12" rx="6" fill="url(#bar2)"/>
+  <text x="900" y="196" text-anchor="end" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="32" font-weight="800">RSI Loop</text>
+  <text x="900" y="222" text-anchor="end" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">旧模型加速下一代训练与部署</text>
+
+  <!-- Card 3: De-bloat 3000 -> 500 LOC -->
+  <rect x="34" y="262" width="892" height="98" rx="14" fill="#1e1b4b" fill-opacity="0.45" stroke="#4338ca" stroke-width="1.2"/>
+  <text x="58" y="294" fill="#a5b4fc" font-family="system-ui, sans-serif" font-size="15" font-weight="600">案例 03 · 约束下反向去膨胀（CUDA Graph 50 → 70+ TPS）</text>
+  <text x="58" y="320" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13.5">先跑通设好 70 TPS 门槛 → 让 AI 精简重构，顺带挖出漏掉 2/4/8/16 batch size 的 bug</text>
+  <rect x="58" y="334" width="590" height="12" rx="6" fill="#0f172a"/>
+  <rect x="58" y="334" width="110" height="12" rx="6" fill="url(#bar3)"/>
+  <text x="900" y="312" text-anchor="end" fill="#c084fc" font-family="ui-monospace, monospace" font-size="34" font-weight="800">3000 → 500</text>
+  <text x="900" y="338" text-anchor="end" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="13">代码行数缩减 83%，性能反升</text>
+</svg>

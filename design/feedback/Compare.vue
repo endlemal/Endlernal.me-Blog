@@ -10,6 +10,7 @@ const reverse = ref(false)
 const big = ref(false)
 const figure = ref()
 const heat = ref('')
+const failed = ref(false)
 const ratio = ref('')
 const left = computed(() => reverse.value ? props.item.b : props.item.a)
 const right = computed(() => reverse.value ? props.item.a : props.item.b)
@@ -24,12 +25,20 @@ watch(() => props.item, async (item) => {
   redraw.value = undefined
   ratio.value = ''
   heat.value = ''
+  failed.value = false
   const images = [item.a, item.b].map((src) => {
     const img = new Image()
     img.src = src
     return img
   })
-  await Promise.all(images.map(img => img.decode()))
+  try {
+    await Promise.all(images.map(img => img.decode()))
+  }
+  catch {
+    if (current === item)
+      failed.value = true
+    return
+  }
   if (current !== item)
     return
   const canvas = document.createElement('canvas')
@@ -96,11 +105,12 @@ function expand() {
       </div>
     </div>
     <div class="stage" :class="{ pair: mode === 1 }">
-      <template v-if="mode !== 2">
+      <template v-if="mode !== 2 && !failed">
         <span class="corner"><b>{{ reverse ? 'B' : 'A' }}</b>{{ reverse ? '调整后' : '调整前' }}</span>
         <span class="corner right"><b>{{ reverse ? 'A' : 'B' }}</b>{{ reverse ? '调整前' : '调整后' }}</span>
       </template>
-      <div v-if="mode === 0" class="wipe" :style="{ '--pos': `${split}%` }">
+      <span v-if="failed">图片无法读取，请刷新后重试。</span>
+      <div v-else-if="mode === 0" class="wipe" :style="{ '--pos': `${split}%` }">
         <img :src="right" alt="右侧样式" draggable="false">
         <img class="over" :src="left" alt="左侧样式" draggable="false">
         <div class="cut">

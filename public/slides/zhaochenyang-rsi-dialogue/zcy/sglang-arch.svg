@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+  <defs>
+    <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#042f2e" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="accentCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#32aeed"/>
+      <stop offset="100%" stop-color="#32e5ed"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="944" height="384" rx="20" fill="url(#cardBg)" stroke="#155e75" stroke-width="1.5"/>
+
+  <!-- Left: Radix Tree Prefix Cache -->
+  <text x="54" y="54" fill="#67e8f9" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" letter-spacing="1">ORIGIN · 一棵前缀树（RADIXATTENTION）</text>
+  <rect x="44" y="72" width="400" height="292" rx="14" fill="#020617" fill-opacity="0.6" stroke="#1e293b" stroke-width="1.2"/>
+
+  <!-- Tree edges -->
+  <g stroke="#32e5ed" stroke-width="2.5" fill="none" stroke-opacity="0.75">
+    <path d="M244 122 L244 168"/>
+    <path d="M244 188 L138 232"/>
+    <path d="M244 188 L244 232"/>
+    <path d="M244 188 L350 232"/>
+    <path d="M138 264 L104 306"/>
+    <path d="M138 264 L172 306"/>
+    <path d="M350 264 L350 306"/>
+  </g>
+  <!-- Root shared prefix -->
+  <rect x="138" y="92" width="212" height="36" rx="8" fill="#083344" stroke="#32e5ed" stroke-width="1.5"/>
+  <text x="244" y="115" text-anchor="middle" fill="#e0f2fe" font-family="ui-monospace, monospace" font-size="13">System Prompt · KV Shared</text>
+
+  <!-- Mid shared prefix -->
+  <rect x="148" y="160" width="192" height="32" rx="8" fill="#0f3f4c" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="244" y="181" text-anchor="middle" fill="#bae6fd" font-family="ui-monospace, monospace" font-size="12">Agent Context Prefix A</text>
+
+  <!-- Branches -->
+  <rect x="86" y="232" width="104" height="32" rx="8" fill="#115e59" fill-opacity="0.55" stroke="#2dd4bf" stroke-width="1.2"/>
+  <text x="138" y="253" text-anchor="middle" fill="#ccfbf1" font-family="system-ui, sans-serif" font-size="12">分叉 / 搜索</text>
+
+  <rect x="198" y="232" width="92" height="32" rx="8" fill="#1e3a5f" fill-opacity="0.6" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="244" y="253" text-anchor="middle" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="12">回退剪裁</text>
+
+  <rect x="298" y="232" width="104" height="32" rx="8" fill="#164e63" fill-opacity="0.6" stroke="#22d3ee" stroke-width="1.2"/>
+  <text x="350" y="253" text-anchor="middle" fill="#cffafe" font-family="system-ui, sans-serif" font-size="12">多轮复用</text>
+
+  <!-- Leaves -->
+  <rect x="64" y="306" width="80" height="30" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="104" y="325" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Branch B1</text>
+  <rect x="150" y="306" width="80" height="30" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="190" y="325" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Branch B2</text>
+  <rect x="302" y="306" width="96" height="30" rx="6" fill="#0f172a" stroke="#475569"/>
+  <text x="350" y="325" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">Rollout #N</text>
+
+  <!-- Arrow from Left to Right -->
+  <path d="M454 218 L488 218" stroke="url(#accentCyan)" stroke-width="3" stroke-linecap="round"/>
+  <polygon points="488,211 502,218 488,225" fill="#32e5ed"/>
+
+  <!-- Right: Three Pillars -->
+  <text x="518" y="54" fill="#67e8f9" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" letter-spacing="1">INFRA PILLARS · 为模型推理与进化搭基建</text>
+
+  <!-- Pillar 1 -->
+  <rect x="516" y="72" width="400" height="86" rx="14" fill="#083344" fill-opacity="0.45" stroke="#0e7490" stroke-width="1.3"/>
+  <text x="540" y="102" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">1. 高吞吐 LLM 推理引擎（SGLang）</text>
+  <text x="540" y="128" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13.5">深度押注 DeepSeek MLA 架构 · 让模型跑得更快、更稳、更大规模</text>
+  <text x="540" y="148" fill="#64748b" font-family="ui-monospace, monospace" font-size="11.5">Structured Generation · RadixCache · B200 / B300 / NVFP4</text>
+
+  <!-- Pillar 2 -->
+  <rect x="516" y="174" width="400" height="86" rx="14" fill="#064e3b" fill-opacity="0.38" stroke="#047857" stroke-width="1.3"/>
+  <text x="540" y="204" fill="#34d399" font-family="system-ui, sans-serif" font-size="18" font-weight="700">2. 强化学习原生基建（RL Rollout + Refit）</text>
+  <text x="540" y="230" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13.5">训练与推理解耦独立优化 · 权重更新（Refit）压到 1 秒以下</text>
+  <text x="540" y="250" fill="#64748b" font-family="ui-monospace, monospace" font-size="11.5">veRL · slime · OpenRLHF · Zero-Mismatch Reliability</text>
+
+  <!-- Pillar 3 -->
+  <rect x="516" y="276" width="400" height="88" rx="14" fill="#172554" fill-opacity="0.45" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="540" y="306" fill="#60a5fa" font-family="system-ui, sans-serif" font-size="18" font-weight="700">3. 交互式多模态栈（SGLang-Omni）</text>
+  <text x="540" y="332" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="13.5">音频 / 视频 / 文字连续流交互 · 80% 社区贡献者共建</text>
+  <text x="540" y="352" fill="#64748b" font-family="ui-monospace, monospace" font-size="11.5">Qwen3-Omni · TTS / ASR · SGLang-MLX · Speculative Decoding</text>
+</svg>

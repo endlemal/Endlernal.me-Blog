@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Avalon · Design Feedback",
   "description": "在 oracle:3166 对照整页、局部或单个元素的样式变化，勾选后保存为独立设计反馈。",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1pbiAbfSRHoFegHb9dVSXcLoblSgxPcCCqw1BksFdBPpIsnXOdND2eC0YMBBh3EwA+K4dBflDuOJo9m8QfChDw1+IbACAViEVMO5Auc+UEg3c/f5SM7q8hBhieHNUgfpNpOD1B41fwUBYmxmozV+IqYzN/sm9PYkW5FFXk1CAD8Tao2dUjYP/fQpn7kPNeOfmS3EBMGq7Mz/oz9AtsowFITID2iJMKYle/MMKnNGwfKlNoRP557r3b2TC8dSUcg10gmC92ISHDFOILygnn9NiivjPmOD7QH15UxCYQZmIFUj6CiZr7UUlRSzEbY0yvOel7dXsNhMIA5lHVSDkgfylwIDAQAB",
   "devtools_page": "devtools.html",
   "host_permissions": [

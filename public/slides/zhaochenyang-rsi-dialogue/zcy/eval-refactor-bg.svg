@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 552" width="980" height="552">
+  <defs>
+    <linearGradient id="bgCode" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020617"/>
+      <stop offset="50%" stop-color="#071a26"/>
+      <stop offset="100%" stop-color="#042f2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="980" height="552" fill="url(#bgCode)"/>
+  <!-- Subtle code/eval grid decoration -->
+  <g font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" fill="#38bdf8" fill-opacity="0.22">
+    <text x="56" y="72"># STEP 1: EVAL FIRST (1 MONTH)</text>
+    <text x="56" y="96">eval_suite = [TTS_WER, MMMU_VQA, VIDEO_AUDIO_LIVE, LATENCY_P99]</text>
+    <text x="56" y="128"># STEP 2: HUMAN SYSTEM DESIGN</text>
+    <text x="56" y="152">scheduler = DisaggregatedOmniScheduler(kv_cache=RadixTree(), zero_copy=True)</text>
+    <text x="56" y="184"># STEP 3: ANTI-DEFENSIVE RULES (FAIL FAST)</text>
+    <text x="56" y="208">assert hasattr(cfg, "batch_sizes")  # NO getattr() silent fallback!</text>
+    <text x="56" y="232"># NEVER swallow CUDA OOM inside broad try/except!</text>
+    <text x="56" y="264"># STEP 4: CONSTRAINED DE-BLOAT</text>
+    <text x="56" y="288">while eval.tps &gt;= 70 and eval.wer &lt;= baseline:</text>
+    <text x="56" y="312">    ai_refactor.shrink(loc_target=500)</text>
+    <text x="56" y="344"># STEP 5: HUMAN × CODEX REVIEW</text>
+    <text x="56" y="368">human_arch(30%) + codex_details(70%) - over_defensive_noise(30%)</text>
+    <text x="56" y="424">STATUS: ALL 3x2 MODALITY BENCHMARKS PASSING · CONSISTENT ARCHITECTURE</text>
+  </g>
+  <!-- Glowing vertical accent lines -->
+  <line x1="760" y1="0" x2="760" y2="552" stroke="#22d3ee" stroke-opacity="0.12" stroke-width="1"/>
+  <line x1="840" y1="0" x2="840" y2="552" stroke="#34d399" stroke-opacity="0.12" stroke-width="1"/>
+  <circle cx="840" cy="276" r="180" fill="#06b6d4" fill-opacity="0.08"/>
+</svg>

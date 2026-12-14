@@ -4,27 +4,19 @@ import { Buffer } from 'node:buffer'
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { readdirSync, readFileSync } from 'node:fs'
-import { mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
-import { get, STATUS_CODES } from 'node:http'
+import { mkdir, mkdtemp, readdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
+import { get } from 'node:http'
 import { isIP } from 'node:net'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
+import { folder, jsonFile, Rejection, reviews, updateReview, validId } from './review'
 
 const origin = 'chrome-extension://mggkinhjlfnodoeebajfhdnhbgkiflkd'
 const storage = join(homedir(), '.local/share/my-blog/design-feedback')
 const root = join(import.meta.dirname, 'extension')
 const limit = 1600 * 1024
 const digest = (s: string) => createHash('sha256').update(s).digest('hex')
-
-class Rejection extends Error {
-  readonly status: number
-
-  constructor(status: number) {
-    super(STATUS_CODES[status])
-    this.status = status
-  }
-}
 
 function localAPI(path: string): Promise<Record<string, Record<string, number>>> {
   return new Promise((resolve, reject) => {
@@ -209,11 +201,131 @@ export async function save(input: unknown, current: string, directory = storage)
   finally { await rm(tmp, { recursive: true, force: true }) }
 }
 
+export async function getRecord(directory: string, id: string) {
+  const dir = folder(directory, id)
+  const record = await jsonFile(join(dir, 'feedback.json'))
+  if (!record || record.id !== id)
+    throw new Rejection(404)
+  const { meta, changes, version, scope, note } = validate(record)
+  const { events, status } = await reviews(dir)
+  const evidence = await jsonFile(join(dir, 'implementation', 'change.json'))
+  return {
+    id,
+    meta,
+    changes,
+    version,
+    scope,
+    note,
+    events,
+    status,
+    evidence,
+    savedAt: str(record.savedAt, 40),
+    attachment: record.attachment === 'detail.png',
+  }
+}
+
+export async function listRecords(directory: string) {
+  const rows = []
+  let skipped = 0
+  const entries = await readdir(directory, { withFileTypes: true }).catch((error) => {
+    if (error.code === 'ENOENT')
+      return []
+    throw error
+  })
+  for (const entry of entries) {
+    if (!entry.isDirectory() || !validId.test(entry.name))
+      continue
+    try {
+      const item = await getRecord(directory, entry.name)
+      rows.push({
+        id: item.id,
+        path: item.meta.path,
+        scope: item.scope,
+        savedAt: item.savedAt,
+        note: item.note,
+        replies: item.events.map(event => event.note),
+        status: item.status,
+        changes: item.changes.map(({ property, source, before, after }) => ({ property, source, before, after })),
+      })
+    }
+    catch { skipped++ }
+  }
+  return {
+    rows: rows.sort((a, b) => b.savedAt.localeCompare(a.savedAt)),
+    skipped,
+  }
+}
+
+export function checkPanel(req: Pick<IncomingMessage, 'method' | 'headers'>) {
+  const expected = 'http://oracle:3166'
+  if (req.headers['x-avalon-panel'] !== '1'
+    || (req.headers.origin && req.headers.origin !== expected)
+    || (req.method === 'POST' && req.headers.origin !== expected)) {
+    throw new Rejection(403)
+  }
+}
+
+async function body(req: IncomingMessage, max: number) {
+  if (req.headers['content-type'] !== 'application/json')
+    throw new Rejection(415)
+  const chunks: Buffer[] = []
+  let size = 0
+  for await (const chunk of req) {
+    size += chunk.length
+    if (size > max)
+      throw new Rejection(413)
+    chunks.push(chunk)
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString('utf8'))
+  }
+  catch { throw new Rejection(400) }
+}
+
+async function panel(req: IncomingMessage, res: ServerResponse, path: string) {
+  checkPanel(req)
+  await authorize(req)
+  res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
+  if (path === '/records' && req.method === 'GET') {
+    res.end(JSON.stringify(await listRecords(storage)))
+    return
+  }
+  const match = /^\/records\/(AV-[A-F0-9]{12})(?:\/(review|detail|before|after))?$/.exec(path)
+  if (!match)
+    throw new Rejection(404)
+  const [, id, resource] = match
+  if (resource === 'review' && req.method === 'POST') {
+    const result = await updateReview(storage, id, await body(req, 8192))
+    res.end(JSON.stringify(result))
+    return
+  }
+  if (req.method !== 'GET' || resource === 'review')
+    throw new Rejection(405)
+  const record = await getRecord(storage, id)
+  if (!resource) {
+    res.end(JSON.stringify(record))
+    return
+  }
+  const dir = folder(storage, id)
+  if (resource === 'detail'
+    ? !record.attachment
+    : !record.evidence?.pair) {
+    throw new Rejection(404)
+  }
+  const image = await readFile(resource === 'detail'
+    ? join(dir, 'detail.png')
+    : join(dir, 'implementation', `${resource}.png`))
+  res.setHeader('Content-Type', 'image/png')
+  res.end(image)
+}
+
 async function serve(req: IncomingMessage, res: ServerResponse, project: string) {
   const path = req.url?.split('?')[0]
   res.setHeader('Cache-Control', 'no-store')
   res.setHeader('X-Content-Type-Options', 'nosniff')
   res.setHeader('Content-Type', 'application/json; charset=utf-8')
+  if (path?.startsWith('/records'))
+    return panel(req, res, path)
   if (path === '/' && req.method === 'GET') {
     res.setHeader('Content-Type', 'text/html; charset=utf-8')
     res.end(await readFile(join(root, '../install.html')))
@@ -256,22 +368,8 @@ async function serve(req: IncomingMessage, res: ServerResponse, project: string)
     throw new Rejection(404)
   if (req.headers.origin !== origin)
     throw new Rejection(403)
-  if (req.headers['content-type'] !== 'application/json')
-    throw new Rejection(415)
   await authorize(req)
-  const chunks: Buffer[] = []
-  let size = 0
-  for await (const chunk of req) {
-    size += chunk.length
-    if (size > limit)
-      throw new Rejection(413)
-    chunks.push(chunk)
-  }
-  let input: unknown
-  try {
-    input = JSON.parse(Buffer.concat(chunks).toString('utf8'))
-  }
-  catch { throw new Rejection(400) }
+  const input = await body(req, limit)
   res.end(JSON.stringify(await save(input, version(project))))
 }
 
@@ -280,6 +378,11 @@ export function feedback(): Plugin {
     name: 'avalon-feedback',
     apply: 'serve',
     configureServer(server) {
+      server.middlewares.use('/design/feedback.html', (_req, res, next) => {
+        res.setHeader('X-Frame-Options', 'DENY')
+        res.setHeader('Cache-Control', 'no-store')
+        next()
+      })
       server.middlewares.use('/__feedback', (req, res) => {
         serve(req, res, server.config.root).catch((error) => {
           res.statusCode = error instanceof Rejection

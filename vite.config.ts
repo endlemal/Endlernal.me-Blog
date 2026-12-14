@@ -1,4 +1,6 @@
-import { readFileSync } from 'node:fs'
+import type { ViteDevServer } from 'vite'
+import { existsSync, readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import Vue from '@vitejs/plugin-vue'
 import matter from 'gray-matter'
 import UnoCSS from 'unocss/vite'
@@ -6,6 +8,32 @@ import Markdown from 'unplugin-vue-markdown/vite'
 import { defineConfig } from 'vite'
 import VueRouter from 'vue-router/vite'
 import { feedback } from './tools/design-feedback/server'
+
+function staticSlidesIndex() {
+  return {
+    name: 'static-slides-index',
+    configureServer(server: ViteDevServer) {
+      server.middlewares.use((req, res, next) => {
+        const raw = req.url?.split('?')[0]
+        if (!raw || !raw.startsWith('/slides/'))
+          return next()
+        const match = raw.match(/^\/slides\/([^/]+)\/?$/)
+        if (!match)
+          return next()
+        if (!raw.endsWith('/')) {
+          res.writeHead(301, { Location: `${raw}/` })
+          res.end()
+          return
+        }
+        const indexPath = resolve(server.config.publicDir, 'slides', match[1], 'index.html')
+        if (existsSync(indexPath)) {
+          req.url = `/slides/${match[1]}/index.html`
+        }
+        next()
+      })
+    },
+  }
+}
 
 export default defineConfig({
   server: {
@@ -15,6 +43,7 @@ export default defineConfig({
     allowedHosts: ['oracle'],
   },
   plugins: [
+    staticSlidesIndex(),
     feedback(),
     UnoCSS(),
     VueRouter({

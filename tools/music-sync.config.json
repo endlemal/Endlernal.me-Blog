@@ -1,0 +1,30 @@
+{
+  "playlists": [913704326, 18648787577, 18123236609],
+  "recentlyLoved": 5,
+  "notes": 2,
+  "shelves": [
+    {
+      "kind": "cd",
+      "heading": "On CD",
+      "title": "常听的日文歌",
+      "label": "日本語",
+      "songs": [1835122771, 437250680, 1910623420, 3390118974]
+    },
+    {
+      "kind": "vinyl",
+      "heading": "On Vinyl",
+      "title": "常听的欧美歌",
+      "label": "Western",
+      "songs": [1372188635, 1496089152, 28878559, 446512853, 1212320, 1913450245]
+    }
+  ],
+  "profile": {
+    "badges": "27 枚徽章",
+    "status": "等一个人",
+    "mood": "emo"
+  },
+  "titles": {
+    "2029892284": "Ahead of Us（于抵达之前）",
+    "3448038585": "We Never（若如初见）Vibe 氛围版"
+  }
+}

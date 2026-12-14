@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <link rel="icon" href="/favicon.svg">
-  <title>Design Feedback · Avalon 0.2 交互原型</title>
+  <title>Design Feedback · Oracle 反馈管理</title>
 </head>
 <body style="margin:0">
-  <div id="prototype"></div>
+  <div id="dashboard"></div>
   <script type="module">
     import { createApp } from 'vue'
     import 'virtual:uno.css'
-    import Studio from './feedback/Studio.vue'
     import './feedback/studio.css'
-    createApp(Studio).mount('#prototype')
+    import Dashboard from './feedback/Dashboard.vue'
+    createApp(Dashboard).mount('#dashboard')
   </script>
 </body>
 </html>

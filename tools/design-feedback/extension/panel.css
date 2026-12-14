@@ -59,3 +59,4 @@ summary { color:var(--blue); margin-bottom:7px }
 .group .change { margin-bottom:4px; padding:7px 10px }
 .selection button { font-size:12px; padding:3px 7px }
 #limit { color:var(--warn) }
+#receipt a { margin-left:12px; color:var(--blue); text-underline-offset:3px }

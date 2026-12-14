@@ -6,21 +6,58 @@
 @font-face { font-family: Wenkai; src: url('../../design/first-screen/fonts/quote.ttf'); font-display: swap }
 @font-face { font-family: Bodoni; src: url('../assets/archive/bodoni-bold.woff2'); font-display: swap }
 
-/* Below the shared header, fit the 42.6rem hero, 29.4rem collections and 2.1rem minimum margin. */
+/* Fit the pinned 144 × 83.2rem spread inside the viewport. */
 html:has(.avalon) {
   --song: Song, "Songti SC", "Noto Serif CJK SC", serif;
   --ease: cubic-bezier(.22,.68,.22,1);
-  font-size: clamp(7.2px, min(100vw / 144, (100dvh - var(--header-height)) / 74.1), 14px);
+  font-size: clamp(7.2px, min(100vw / 144, 100dvh / 83.2), 14px);
 }
 html:has(.avalon dialog[open]) { overflow: hidden }
+/* The photograph, the listening room's panels and the archive turn like pages: a scroll comes
+   to rest with the next screen at the top, never between two. Inside a screen taller than
+   the window the scroll is free. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.listening) { scroll-snap-type: y mandatory }
+  .photo-hero,.listening .side > section,.listening ~ .avalon { scroll-snap-align: start; scroll-snap-stop: always }
+  /* In a single column the playlists are a screen of their own. Side by side they stay pinned
+     next to the first panel, and the room itself must not snap: it is taller than the window,
+     which would make every position inside it a place to rest. */
+  @media (max-width: 990px) {
+    .listening .pin { scroll-snap-align: start; scroll-snap-stop: always }
+  }
+  /* Set by ListeningRoom.vue while a trackpad gesture is heading for another screen. */
+  html:has(.listening) [data-passed] { scroll-snap-align: none }
+}
 .site:has(.avalon) { display: grid; grid-template-rows: auto 1fr; min-height: 100dvh }
+.garden { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center }
+.site:has(.photo-hero) { display: block }
+.site:has(.photo-hero) .site-header {
+  --caption: white;
+  --blue: white;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  filter: drop-shadow(0 1px 5px #000a);
+}
+.site:has(.photo-hero) .signature { position: static }
+.site:has(.photo-hero) .nav-section[aria-current="page"] { position: relative }
+.site:has(.photo-hero) .nav-section[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  background: #ffae1c;
+  width: 24px;
+  height: 2.5px;
+  border-radius: 2px;
+}
 .avalon {
   --round-button: var(--blue);
   --wash: #35567010;
   --card-edge: #ffffffb3;
   place-self: center;
   width: min(92vw, 124.8rem);
-  padding-bottom: clamp(2.1rem, 100dvh - var(--header-height) - 72rem, 7.3rem);
+  /* Center the 42.6rem intro and 29.4rem collections once the record wall clears. */
+  padding-block: max(2.1rem, (100dvh - 72rem) / 2);
   color: var(--blue);
   font: 1.6rem/1.4 Inter, system-ui, sans-serif;
 }
@@ -59,7 +96,7 @@ html.dark .avalon .preview img { filter: invert(1) hue-rotate(180deg) }
 .avalon h2 a:hover { text-decoration: underline; text-underline-offset: .36em }
 .avalon .label { letter-spacing: .21rem; gap: 1.9rem; min-height: 2.6rem }
 .avalon .label::after { content: ''; height: 1px; width: 6.6rem; background: #a4adb2 }
-.avalon h1 { min-height: 18.8rem; font: 500 7.29rem/1.16 Cormorant,serif; color: var(--ink); letter-spacing: -.234rem }
+.avalon .motto { min-height: 18.8rem; font: 500 7.29rem/1.16 Cormorant,serif; color: var(--ink); letter-spacing: -.234rem }
 .avalon em { display: block; font-size: 7.83rem; line-height: 1.105; letter-spacing: -.216rem }
 .avalon .welcome { font: 2.1rem/3.4rem var(--song); letter-spacing: .145rem }
 .avalon .cta {
@@ -144,7 +181,7 @@ html.dark .avalon .preview img { filter: invert(1) hue-rotate(180deg) }
   .avalon .card:is(:hover,:focus-visible) .portrait { transform: translateY(-.35rem) rotate(2.5deg) }
   .avalon .card:is(:hover,:focus-visible) .autograph span { transform: translate(.25rem,-.25rem); background: var(--button-hover) }
   .avalon .intro > *, .avalon .hero figure, .avalon .collections { animation: settle .53s var(--ease) backwards }
-  .avalon .intro h1 { animation-delay: 45ms }
+  .avalon .intro .motto { animation-delay: 45ms }
   .avalon .intro .welcome, .avalon .hero figure { animation-delay: 90ms }
   .avalon .intro .cta { animation-delay: 135ms }
   .avalon .collections { animation-delay: 170ms }
@@ -164,7 +201,7 @@ html.dark .avalon .preview img { filter: invert(1) hue-rotate(180deg) }
   .avalon .intro { height: auto; gap: 17px }
   .avalon .label { font-size: 12px; gap: 15px; letter-spacing: .16em }
   .avalon .hero, .avalon .collections { margin-top: 26px; gap: 27px }
-  .avalon h1 { min-height: 0; font-size: min(13.5vw,72px); letter-spacing: -.032em; line-height: 1.03 }
+  .avalon .motto { min-height: 0; font-size: min(13.5vw,72px); letter-spacing: -.032em; line-height: 1.03 }
   .avalon em { font-size: 1.07em; letter-spacing: -.032em }
   .avalon .welcome { font-size: clamp(16px,4.5vw,21px); letter-spacing: .05em; line-height: 1.6 }
   .avalon .cta { font-size: 21px; width: 158px; height: 44px; border-radius: 30px }

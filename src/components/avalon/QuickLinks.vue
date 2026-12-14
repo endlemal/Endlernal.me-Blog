@@ -3,12 +3,16 @@ import { ref } from 'vue'
 import { shortcuts } from '../../data/avalon'
 import AvalonDialog from './AvalonDialog.vue'
 
+defineProps<{ linsheng: boolean }>()
+
 const active = ref<typeof shortcuts[number]>()
 </script>
 
 <template>
   <section id="games" class="quick" aria-label="快捷入口">
-    <h2><img src="../../../design/first-screen/assets/imgLogIn.svg" alt="">Quick Links</h2>
+    <h2 v-if="linsheng">
+      <img src="../../assets/archive/links.svg" alt="">Quick Links
+    </h2>
     <div class="links">
       <template v-for="link in shortcuts" :key="link.title">
         <a v-if="link.href?.startsWith('https://')" :href="link.href" target="_blank" rel="noopener">

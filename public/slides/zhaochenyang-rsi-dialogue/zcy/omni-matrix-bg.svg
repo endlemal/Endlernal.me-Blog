@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 552" width="980" height="552">
+  <defs>
+    <radialGradient id="errGlow" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#3b0764" stop-opacity="0.45"/>
+      <stop offset="55%" stop-color="#0f172a" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#020617" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="980" height="552" fill="url(#errGlow)"/>
+  <!-- Header -->
+  <text x="72" y="72" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="14" letter-spacing="2">SGLANG-OMNI · FEB 2026 · 3 × 2 MODALITY MATRIX</text>
+  <text x="72" y="108" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="28" font-weight="700">“AI 说它能跑——但随机换个输入输出组合就崩溃”</text>
+
+  <!-- Matrix Table -->
+  <!-- Column headers -->
+  <text x="415" y="160" text-anchor="middle" fill="#67e8f9" font-family="system-ui, sans-serif" font-size="16" font-weight="600">输出：Text</text>
+  <text x="735" y="160" text-anchor="middle" fill="#67e8f9" font-family="system-ui, sans-serif" font-size="16" font-weight="600">输出：Text + Audio（Vocoder）</text>
+
+  <!-- Row 1: Text -->
+  <rect x="72" y="180" width="180" height="92" rx="12" fill="#0f172a" stroke="#334155"/>
+  <text x="162" y="232" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="18" font-weight="600">输入：文字 Text</text>
+
+  <rect x="272" y="180" width="286" height="92" rx="12" fill="#450a0a" fill-opacity="0.55" stroke="#ef4444" stroke-opacity="0.65"/>
+  <text x="415" y="220" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="17" font-weight="700">CRASH / UNSTABLE</text>
+  <text x="415" y="248" text-anchor="middle" fill="#fecaca" font-family="system-ui, sans-serif" font-size="13">连纯 Text → Text 都有可能随机崩溃</text>
+
+  <rect x="578" y="180" width="328" height="92" rx="12" fill="#450a0a" fill-opacity="0.55" stroke="#ef4444" stroke-opacity="0.65"/>
+  <text x="742" y="220" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="17" font-weight="700">CRASH · OOM / MISMATCH</text>
+  <text x="742" y="248" text-anchor="middle" fill="#fecaca" font-family="system-ui, sans-serif" font-size="13">文字到语音 + 文字同步输出失败</text>
+
+  <!-- Row 2: Audio + Text -->
+  <rect x="72" y="290" width="180" height="92" rx="12" fill="#0f172a" stroke="#334155"/>
+  <text x="162" y="342" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="18" font-weight="600">输入：音频 Audio</text>
+
+  <rect x="272" y="290" width="286" height="92" rx="12" fill="#450a0a" fill-opacity="0.55" stroke="#ef4444" stroke-opacity="0.65"/>
+  <text x="415" y="330" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="17" font-weight="700">CRASH · PIPELINE BROKEN</text>
+  <text x="415" y="358" text-anchor="middle" fill="#fecaca" font-family="system-ui, sans-serif" font-size="13">语音 + 文字 → 文字请求直接挂掉</text>
+
+  <rect x="578" y="290" width="328" height="92" rx="12" fill="#450a0a" fill-opacity="0.55" stroke="#ef4444" stroke-opacity="0.65"/>
+  <text x="742" y="330" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="17" font-weight="700">SILENT FAILURE</text>
+  <text x="742" y="358" text-anchor="middle" fill="#fecaca" font-family="system-ui, sans-serif" font-size="13">能跑通 Demo，但延迟与精度完全失控</text>
+
+  <!-- Row 3: Video + Audio -->
+  <rect x="72" y="400" width="180" height="92" rx="12" fill="#0f172a" stroke="#334155"/>
+  <text x="162" y="452" text-anchor="middle" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="18" font-weight="600">输入：视频 Video</text>
+
+  <rect x="272" y="400" width="286" height="92" rx="12" fill="#450a0a" fill-opacity="0.55" stroke="#ef4444" stroke-opacity="0.65"/>
+  <text x="415" y="440" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="17" font-weight="700">NO EVAL · NO DESIGN</text>
+  <text x="415" y="468" text-anchor="middle" fill="#fecaca" font-family="system-ui, sans-serif" font-size="13">缺少 MMMU 图文/视频基准评测</text>
+
+  <rect x="578" y="400" width="328" height="92" rx="12" fill="#450a0a" fill-opacity="0.55" stroke="#ef4444" stroke-opacity="0.65"/>
+  <text x="742" y="440" text-anchor="middle" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="17" font-weight="700">LEANS LIKE PISA TOWER</text>
+  <text x="742" y="468" text-anchor="middle" fill="#fecaca" font-family="system-ui, sans-serif" font-size="13">视频 + 音频实时交互：空中楼阁</text>
+</svg>

@@ -11,3 +11,6 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Large slide videos are hosted separately (see README)
+public/slides/**/*.mp4

@@ -2,7 +2,9 @@ import { readdir, readFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import process from 'node:process'
+import { runnerImport } from 'vite'
 
+const review = runnerImport('./tools/design-feedback/review.ts')
 const dir = join(homedir(), '.local/share/my-blog/design-feedback')
 const valid = /^AV-[A-F0-9]{12}$/
 const id = process.argv[2]?.toUpperCase()
@@ -11,16 +13,21 @@ async function read(name) {
   const { request, checksum, ...entry } = JSON.parse(await readFile(join(dir, name, 'feedback.json'), 'utf8'))
   if (entry.attachment)
     entry.attachment = join(dir, name, 'detail.png')
-  return entry
+  const { reviews } = (await review).module
+  return {
+    ...entry,
+    ...await reviews(join(dir, name)),
+  }
 }
 async function recent() {
   const list = []
   for (const name of await readdir(dir)) {
     if (valid.test(name)) {
-      const { savedAt, scope, meta } = await read(name)
+      const { savedAt, scope, meta, status } = await read(name)
       list.push({
         id: name,
         savedAt,
+        status,
         path: meta.path,
         scope,
       })

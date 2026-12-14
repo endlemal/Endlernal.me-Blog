@@ -1,0 +1,136 @@
+@font-face { font-family:BodoniSC; src:url('../assets/archive/bodoni-sc.woff2'); font-display:swap }
+@font-face { font-family:Moda; src:url('../assets/bodoni-moda.woff2'); font-display:swap }
+@font-face { font-family:Inder; src:url('../assets/inder.woff2'); font-display:swap }
+@font-face { font-family:Inria; src:url('../assets/inria-sans.woff2'); font-display:swap }
+
+/* Shared regions keep their identity as they move between the two layouts. */
+.switch-layout .avalon .intro { view-transition-name:intro }
+.switch-layout .avalon .hero figure { view-transition-name:diary }
+.switch-layout .avalon :is(.profile,.card) { view-transition-name:about }
+.switch-layout .avalon .music { view-transition-name:music }
+.switch-layout .avalon .reading { view-transition-name:books }
+.switch-layout .avalon #bookmark { view-transition-name:quote }
+.switch-layout .avalon .quick { view-transition-name:links }
+.switch-layout::view-transition-group(*) { animation-duration:.45s; animation-timing-function:ease-in-out }
+.switch-layout::view-transition-old(*), .switch-layout::view-transition-new(*) { height:100%; animation-duration:.45s }
+
+/* Avalon web frame: a narrow, unboxed shortcut rail to the right of the record. */
+.avalon:not(.linsheng) .quick .links { margin:0; gap:.8rem }
+@media (min-width:991px) {
+  /* Size the shared parent so both rows stay centered on short desktop screens. */
+  .avalon { --row-width:1070px }
+  .avalon:not(.linsheng) { min-width:min(92vw,var(--row-width)) }
+  .avalon:not(.linsheng) .card { width:49.44rem; height:28.64rem }
+  .avalon:not(.linsheng) .collections { justify-content:flex-start; gap:4.5rem }
+  .avalon:not(.linsheng) .objects { position:relative }
+  .avalon:not(.linsheng) .quick { position:absolute; grid-column:auto; width:6rem; top:5.6rem; left:min(73.06rem,50vw + 2.2rem) }
+  .avalon:not(.linsheng) .quick .links { grid-template-columns:1fr }
+  .avalon:not(.linsheng) .links > * { height:5rem; min-height:37px }
+}
+@media (681px <= width <= 990px) {
+  .avalon:not(.linsheng) .quick { align-self:center }
+}
+
+/* Linsheng's 1440 × 1024 frame. Scale the canvas, keeping the shared header readable. */
+@media (min-width:991px) {
+  html:has(.avalon.linsheng) { font-size:clamp(7.3px,min(100vw / 144,(100dvh - var(--header-height)) / 93.4),14px) }
+  /* Bound both rows once, then share the remaining width in the frame's 562:752 ratio. */
+  .avalon.linsheng { width:calc(100% - 48px); max-width:max(var(--row-width),133.9rem); min-width:0; padding:3rem 0 6.7rem }
+  .linsheng :is(.hero,.collections) {
+    display:grid;
+    width:100%;
+    grid-template-columns:minmax(0,562fr) minmax(0,752fr);
+    gap:max(24px,2.5rem);
+  }
+  .linsheng .hero { min-height:45.3rem; height:auto; align-items:start }
+  .linsheng .intro { padding-left:4.4rem; min-height:40.6rem; height:auto }
+  .linsheng .collections { height:auto; align-items:stretch; margin-top:1rem }
+}
+/* At 837px tall the proportional desktop width catches up with 1070px. */
+@media (min-width:991px) and (max-height:837px) {
+  .avalon.linsheng { padding-block:0 }
+  /* Reserve space for the caption, gap and cards when the photo grows wider. */
+  .linsheng .hero { min-height:0 }
+  .linsheng .hero .picture { max-height:max(37rem,100dvh - var(--header-height) - 46rem) }
+}
+.linsheng { --paper-shadow:0 .4rem .4rem #0003; --sheet:#f4f1f0; --photo-ink:#000b }
+html.dark .linsheng { --sheet:var(--panel); --photo-ink:#fff }
+.linsheng .intro { justify-content:flex-start }
+.linsheng .intro .label { font:1.5rem/2.6rem BodoniSC,serif; letter-spacing:0; gap:.6rem; text-shadow:var(--paper-shadow) }
+.linsheng .label::after { width:4.2rem }
+.linsheng .intro h1 { font:6.6rem/1.53 Moda,serif; letter-spacing:0; margin:.8rem 0 1.2rem; text-shadow:var(--paper-shadow) }
+.linsheng .intro em { font:inherit; letter-spacing:inherit; padding-left:1.6rem }
+.linsheng .intro .welcome { width:min(39.5rem,100%); font:2.6rem/1.18 Inter,sans-serif; letter-spacing:0 }
+.linsheng .intro .cta { margin-top:auto; flex-shrink:0 }
+.linsheng .hero figure { width:100% }
+.linsheng .hero .frame { box-shadow:0 .4rem 1.2rem #0006 }
+.linsheng .frame .picture { aspect-ratio:744/400 }
+.linsheng .frame .picture::after { background:#f4f1ef70 }
+html.dark .linsheng .picture::after { background:#0d192477 }
+.linsheng .picture .binder { background:url('../assets/archive/paper-pin.svg') center / contain no-repeat; top:1.7rem; left:1.1rem }
+.linsheng .picture :is(.photo-title,.photo-subtitle) {
+  position:absolute; z-index:1; left:12%; width:72%; text-align:left;
+  color:var(--photo-ink); text-shadow:var(--paper-shadow); letter-spacing:0; -webkit-text-stroke:0;
+}
+.linsheng .picture .photo-title { top:25%; bottom:auto; font:5.4rem/1.4 Bodoni,serif }
+.linsheng .picture .photo-subtitle { top:55%; max-width:51rem; text-wrap:balance; font:3.1rem/1.55 BodoniSC,serif }
+.linsheng .picture::before { content:''; position:absolute; left:3.5%; top:19.5%; height:71%; width:1px; background:var(--muted); z-index:1; opacity:.55 }
+.linsheng .frame .dots { opacity:0; bottom:.8rem; right:1rem }
+.linsheng .frame:is(:hover,:focus-within) .dots { opacity:1 }
+.linsheng .hero .location { display:block; margin:1.9rem 0 0 .3rem; padding-left:2rem; min-height:0; border-left:1px solid var(--line); font:max(12px,1.3rem)/3.4rem Inter,sans-serif; color:var(--muted) }
+.linsheng .location::before,.linsheng .location time::after { display:none }
+.linsheng .location time { font:inherit }
+.linsheng .objects { width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:minmax(18rem,auto) minmax(16rem,auto); gap:2.2rem 3.2rem }
+.linsheng .objects > section { background:var(--sheet); border-radius:1.4rem; box-shadow:0 .4rem .4rem #0003 }
+.linsheng .objects :is(h2,h2 a) { font:1.4rem/2.1rem Inder,sans-serif; letter-spacing:0; gap:1.5rem }
+.linsheng .objects h2 img { width:1.8rem }
+.linsheng .objects .music { width:100%; padding:1.4rem 2.7rem 2.1rem 1.3rem; grid-column:2 }
+.linsheng .music h2 a { gap:.8rem }
+.linsheng .music .player { gap:1.1rem; height:10.4rem; margin-top:1.8rem }
+.linsheng .player .record,.linsheng .player .cover { width:10.4rem }
+.linsheng .player .cover { border-radius:1.2rem; opacity:.8 }
+.linsheng .player .vinyl,.linsheng .controls button:not(.play) { display:none }
+.linsheng .player .track { flex:1; height:10.6rem; display:grid; grid-template-columns:1fr 2.4rem; column-gap:1.1rem; align-items:center }
+.linsheng .track .title { grid-column:1/-1; font:3.6rem/1.4 BodoniSC,serif; text-shadow:var(--paper-shadow); letter-spacing:0 }
+.linsheng .track .title small { font:1.5rem/2.5rem Moda,serif; text-shadow:none; color:var(--ink) }
+.linsheng .track .controls { grid-area:2/2; margin:0 }
+.linsheng .controls .play { width:2.4rem; height:2.4rem; background:var(--blue) }
+.linsheng .play img { width:1rem }
+.linsheng .play .pause { width:.7rem; height:1rem; border-width:.2rem }
+html.dark .linsheng .play { background:var(--button) }
+html.dark .linsheng .play img { filter:none }
+.linsheng .objects .quick { width:100%; grid-column:2; padding:2.5rem 2rem 2.6rem }
+.linsheng .objects .quick h2 { margin-left:-.8rem; font:1.6rem/2rem Inria,sans-serif; gap:1rem }
+.linsheng .quick .links { margin:3.2rem 0 0; grid-template-columns:repeat(4,1fr) }
+.linsheng .links > * { height:5rem; font-size:max(12px,1.3rem) }
+
+@media (max-width:990px) {
+  .avalon.linsheng { width:min(92vw,75.2rem) }
+  .linsheng .hero .intro { width:100%; height:auto; gap:2rem }
+  .linsheng .intro h1 { min-height:0; margin:0; line-height:1.17 }
+  .linsheng .intro .welcome { width:min(50rem,100%) }
+  .linsheng .collections .profile { width:100%; grid-template-columns:17rem 1fr }
+  .linsheng .objects { column-gap:1.6rem }
+}
+@media (max-width:680px) {
+  .linsheng .intro h1 { font-size:min(11vw,60px) }
+  .linsheng .intro .welcome { font-size:clamp(17px,5vw,24px); text-wrap:balance }
+  .linsheng .picture .photo-title { font-size:6.5vw; top:21% }
+  .linsheng .picture .photo-subtitle { font-size:3.8vw; top:50% }
+  .linsheng .picture .binder { width:18px; top:6px; left:5px }
+  .linsheng .hero .location { margin-top:10px }
+  .linsheng .collections .profile { grid-template-columns:32% 1fr }
+  .linsheng .collections .objects { gap:20px; margin:0 }
+  .linsheng .objects > section { padding:20px; width:100%; align-items:stretch }
+  .linsheng .objects :is(h2,h2 a) { font-size:14px; gap:8px }
+  .linsheng .objects .quick h2 { margin:0; justify-content:flex-start }
+  .linsheng .quick .links { margin:16px 0 0 }
+  .linsheng .objects .music { gap:0; order:1; padding:20px }
+  .linsheng .objects .journal { order:2 }
+  .linsheng .objects .quick { order:3 }
+  .linsheng .music .player { gap:16px; height:auto }
+  .linsheng .player .track { grid-template-columns:1fr 36px; height:auto; gap:6px }
+  .linsheng .track .title { font-size:29px }
+  .linsheng .controls .play { width:36px; height:36px }
+  .linsheng .links > * { height:56px }
+}

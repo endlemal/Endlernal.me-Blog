@@ -1,0 +1,250 @@
+{
+  "updated": "2026.12.19",
+  "account": {
+    "name": "于_慧中",
+    "signature": "见字如晤",
+    "gender": "♂",
+    "badges": "27 枚徽章",
+    "status": "等一个人",
+    "mood": "emo",
+    "vip": "VIP · 肆",
+    "home": "https://music.163.com/#/user/home?id=588495396",
+    "follows": 12,
+    "followers": 10,
+    "level": 9,
+    "hours": 2924,
+    "years": 9,
+    "noteCount": 55,
+    "songCount": 39
+  },
+  "playlists": [
+    {
+      "id": 913704326,
+      "title": "我喜欢的音乐",
+      "count": 1837
+    },
+    {
+      "id": 18648787577,
+      "title": "夜之城边缘跑者电台",
+      "count": 14
+    },
+    {
+      "id": 18123236609,
+      "title": "小叶听过",
+      "count": 22
+    }
+  ],
+  "recentlyLoved": [
+    {
+      "id": 1972360266,
+      "date": "12.18"
+    },
+    {
+      "id": 2105144391,
+      "date": "12.18"
+    },
+    {
+      "id": 528822491,
+      "date": "12.17"
+    },
+    {
+      "id": 3462482022,
+      "date": "12.11"
+    },
+    {
+      "id": 3461045711,
+      "date": "12.11"
+    }
+  ],
+  "notes": [
+    {
+      "date": "12月5日",
+      "datetime": "2026-12-05",
+      "text": "我知道你在说生气的话，你让我闭嘴，我只能忍心听见你在偷偷地哭。对不起，没能接住你的情绪",
+      "song": 287398,
+      "likes": 1
+    },
+    {
+      "date": "11月11日",
+      "datetime": "2026-11-11",
+      "text": "喜欢一个人，每天都会算下次和她相遇的时间，光是想她就会让你平静而幸福。",
+      "song": 3448038585,
+      "likes": 0
+    }
+  ],
+  "nowPlaying": 1972363013,
+  "shelves": [
+    {
+      "kind": "cd",
+      "heading": "On CD",
+      "title": "常听的日文歌",
+      "note": "日本語 · 04",
+      "records": [
+        {
+          "id": 1835122771,
+          "plays": 187
+        },
+        {
+          "id": 437250680,
+          "plays": 92
+        },
+        {
+          "id": 1910623420,
+          "plays": 87
+        },
+        {
+          "id": 3390118974,
+          "plays": 79
+        }
+      ]
+    },
+    {
+      "kind": "vinyl",
+      "heading": "On Vinyl",
+      "title": "常听的欧美歌",
+      "note": "Western · 06",
+      "records": [
+        {
+          "id": 1372188635,
+          "plays": 488
+        },
+        {
+          "id": 1496089152,
+          "plays": 362
+        },
+        {
+          "id": 28878559,
+          "plays": 282
+        },
+        {
+          "id": 446512853,
+          "plays": 260
+        },
+        {
+          "id": 1212320,
+          "plays": 140
+        },
+        {
+          "id": 1913450245,
+          "plays": 134
+        }
+      ]
+    }
+  ],
+  "songs": {
+    "287398": {
+      "title": "我不难过",
+      "artist": "孙燕姿",
+      "audio": null
+    },
+    "1212320": {
+      "title": "Sketch Plane",
+      "artist": "Cam Kelley",
+      "audio": null
+    },
+    "28878559": {
+      "title": "Edge Of My Life",
+      "artist": "Manafest",
+      "audio": null
+    },
+    "437250680": {
+      "title": "恋爱循环（Cover 花泽香菜）",
+      "artist": "Hanser",
+      "audio": null
+    },
+    "446512853": {
+      "title": "Phone Kisses",
+      "artist": "suhmeduh",
+      "audio": null
+    },
+    "528822491": {
+      "title": "How Long X Attention",
+      "artist": "Yowot",
+      "audio": "https://music.163.com/song/media/outer/url?id=528822491.mp3"
+    },
+    "1372188635": {
+      "title": "Daylight",
+      "artist": "Seredris",
+      "audio": "https://music.163.com/song/media/outer/url?id=1372188635.mp3"
+    },
+    "1496089152": {
+      "title": "I Really Want to Stay at Your House",
+      "artist": "Rosa Walton / Hallie Coggins",
+      "audio": null
+    },
+    "1835122771": {
+      "title": "One Last Kiss",
+      "artist": "Sawako碎花",
+      "audio": null
+    },
+    "1910623420": {
+      "title": "悪魔の子",
+      "artist": "ヒグチアイ",
+      "audio": null
+    },
+    "1913450245": {
+      "title": "Wolves",
+      "artist": "Selena Gomez / Marshmello",
+      "audio": null
+    },
+    "1972360266": {
+      "title": "衝撃 KOHTA YAMAMOTO Remix",
+      "artist": "安藤裕子",
+      "audio": null
+    },
+    "1972363013": {
+      "title": "悪魔の子 KOHTA YAMAMOTO Remix",
+      "artist": "ヒグチアイ",
+      "audio": null
+    },
+    "2105144391": {
+      "title": "SUNFLOWER X AM I DREAMING",
+      "artist": "Vinci4ever",
+      "audio": "https://music.163.com/song/media/outer/url?id=2105144391.mp3"
+    },
+    "3390118974": {
+      "title": "Cry For Me",
+      "artist": "Thief69 / Zy",
+      "audio": null
+    },
+    "3448038585": {
+      "title": "We Never（若如初见）Vibe 氛围版",
+      "artist": "秋成",
+      "audio": null
+    },
+    "3461045711": {
+      "title": "Left Alone（就此别过）",
+      "artist": "任性",
+      "audio": null
+    },
+    "3462482022": {
+      "title": "Missing My Lover 2.0",
+      "artist": "L4NE / Vex",
+      "audio": null
+    }
+  },
+  "pictures": {
+    "avatar": "109951167966460286.jpg",
+    "playlist-913704326": "109951174481626771.jpg",
+    "playlist-18648787577": "109951169011691062.jpg",
+    "playlist-18123236609": "109951174482404350.jpg",
+    "song-1972363013": "109951167782564204.jpg",
+    "song-1972360266": "109951167782564204.jpg",
+    "song-2105144391": "109951169131569833.jpg",
+    "song-528822491": "109951173962065205.jpg",
+    "song-3462482022": "109951174300337598.jpg",
+    "song-3461045711": "109951174276952748.jpg",
+    "song-287398": "109951169724216323.jpg",
+    "song-3448038585": "109951173499493220.jpg",
+    "song-1835122771": "109951168638989071.jpg",
+    "song-437250680": "109951162846052486.jpg",
+    "song-1910623420": "109951167763143089.jpg",
+    "song-3390118974": "109951173331178687.jpg",
+    "song-1372188635": "109951164152228527.jpg",
+    "song-1496089152": "109951170504647739.jpg",
+    "song-28878559": "14422294021553473.jpg",
+    "song-446512853": "109951172651476790.jpg",
+    "song-1212320": "936783906911204.jpg",
+    "song-1913450245": "109951168161998227.jpg"
+  }
+}

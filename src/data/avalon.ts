@@ -3,15 +3,18 @@ import projects from '../../design/first-screen/assets/imgGroup1.svg'
 import podcast from '../../design/first-screen/assets/imgGroup.svg'
 import slides from '../../design/first-screen/assets/imgPresentation.svg'
 import classroom from '../assets/archive/album.png'
-import portrait from '../assets/archive/portrait.png'
 import books from '../assets/books.png'
 import city from '../assets/city.png'
+import westminster from '../assets/diary/aron-van-de-pol-tZDtyUrYrFU-unsplash.jpg'
+import riverside from '../assets/diary/riverside.jpg'
 
 interface DiaryPage {
   title: string
   image: string
+  filename: string
   alt: string
   caption: string
+  squarePosition?: string
   date?: string
 }
 
@@ -19,21 +22,25 @@ export const diary: DiaryPage[] = [
   {
     title: 'Visual Diary',
     image: city,
+    filename: 'city.png',
     alt: '暮色里的石柱和远处的城市',
     caption: '暮色落在塔尖，远处的窗户一扇接一扇亮起来',
     date: '2026-11-28T16:30',
   },
   {
-    title: 'Listening To',
-    image: classroom,
-    alt: '斜阳穿过窗户，照亮一间空教室',
-    caption: 'M01 · Yuki Kajiura',
+    title: 'Westminster',
+    image: westminster,
+    filename: 'aron-van-de-pol-tZDtyUrYrFU-unsplash.jpg',
+    squarePosition: '71% center',
+    alt: '伦敦大本钟前，红色双层巴士迎面驶来',
+    caption: '红色巴士驶过威斯敏斯特桥',
   },
   {
-    title: 'Endlernal',
-    image: portrait,
-    alt: '窗边的插画',
-    caption: '谢谢你来到我的「阿瓦隆」',
+    title: 'Nightfall',
+    image: riverside,
+    filename: '1280X1280.JPEG',
+    alt: '暮色中，两个人并肩坐在河边的台阶上',
+    caption: '在河边坐到天黑，话还没说完',
   },
 ]
 
@@ -153,6 +160,6 @@ type Shortcut = {
 export const shortcuts: Shortcut[] = [
   { title: '游戏', icon: gamepad, href: '/avalon/branches' },
   { title: '播客', icon: podcast, empty: '还没有发布播客。' },
-  { title: '幻灯片', icon: slides, empty: '还没有发布幻灯片。' },
+  { title: '幻灯片', icon: slides, href: '/avalon/slides' },
   { title: '项目', icon: projects, href: '/projects' },
 ]

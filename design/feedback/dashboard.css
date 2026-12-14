@@ -1,0 +1,82 @@
+.desk .archive{height:max(450px,calc(100dvh - 222px));min-height:0;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(315px,32%) minmax(0,1fr)}
+.desk .pagehead{min-height:72px}
+.desk .list,.desk .detail{overflow:auto;scrollbar-width:thin}
+.desk .list{padding:0 14px 14px}
+.desk .filters{position:sticky;top:0;background:var(--paper);padding:17px 0 12px;margin:0;z-index:1}
+.desk .filters input,.desk .filters select{font-size:13px}
+.desk .list>button{padding:15px 12px;margin:2px 0}
+.desk .list small{font-size:12px;white-space:nowrap}
+.desk .list b{font-weight:550}
+.desk .list .chosen b{color:var(--blue)}
+.desk .detail{padding:20px clamp(17px,2vw,32px);overflow-wrap:anywhere}
+.record-pane{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0}
+.record-head{justify-content:flex-start;flex-wrap:wrap}
+.record-head h2{font-family:ui-monospace,monospace;font-size:18px}
+.record-head .tag{margin-right:auto}
+.tag.lost,.tag.state-withdrawn{background:#ecebea;color:#6c6663}
+.state-pending{color:var(--copper)}
+.tag.state-pending{background:#f9ece0}
+.state-implemented{color:#325e7e}
+.tag.state-implemented{background:#e0ecf4}
+.state-accepted{color:var(--green)}
+.rule-summary{margin:18px 0 12px}
+.rule-item{border-top:1px solid var(--line);padding:13px 0 5px}
+.rule-item .flexline{align-items:baseline;flex-wrap:wrap}
+.rule-item .flexline>code{font-size:15px;font-weight:600}
+.rule-item small,.step small,.step code{display:block;margin-top:3px}
+.rule-item small{font-size:12px}
+.new-value{color:var(--green);background:#e6efe9;border-radius:4px;padding:3px 7px}
+.proofs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:14px}
+.proofs img,.attachment img{display:block;width:100%;height:auto;border-radius:7px;border:1px solid var(--line)}
+.proofs:hover img{border-color:var(--blue)}
+.desk .detail .verification{margin:10px 0 6px;font-size:13px}
+.memo{border-left:2px solid var(--blue);padding-left:12px}
+.deep-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:12px 0 16px;color:var(--blue);font-size:13px}
+.desk details{border-top:1px solid var(--line);padding:13px 0}
+.desk summary{cursor:pointer;font-size:14px;font-weight:500}
+.desk summary code{margin-left:8px;color:var(--faint);font-size:12px}
+.desk pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 ui-monospace,monospace;padding:12px;background:#f6f6f3}
+.added{background:#dcf2df;color:#275639}
+.removed{background:#f9e4df;color:#914228}
+.journal div{display:grid;grid-template-columns:auto 1fr;column-gap:18px;margin-top:10px;font-size:13px}
+.journal div p{grid-column:2;margin:2px 0}
+.review-actions{padding:12px 22px;border-top:1px solid var(--line);justify-content:flex-end;background:var(--paper)}
+.review-actions a{margin-right:auto}
+.desk .compare{margin:12px -12px 0}
+.desk .stage{min-height:240px}
+.desk .compare:not(.big) .stage img{max-height:max(160px,calc(100dvh - 560px))}
+.desk .comparefoot small{display:none}
+.step{display:grid;grid-template-columns:90px 1fr;gap:12px;border-top:1px solid var(--line);padding:15px 0}
+.step code{font-size:15px}
+.step>small{font:13px monospace;color:var(--copper)}
+.placeholder{margin:auto;text-align:center;padding:32px}
+.placeholder button{margin-top:22px}
+.attachment{margin:18px 0}
+.attachment a{display:block;max-width:480px;margin:auto}
+dialog form p{margin-bottom:14px}
+@media(min-width:851px) and (max-height:820px){
+ .desk .archive{height:max(380px,calc(100dvh - 120px))}
+ .desk .pagehead{min-height:52px}
+ .desk .detail{padding:10px 18px}
+ .desk .list>button{padding-block:10px}
+ .desk .rule-summary{margin:8px 0}
+ .desk .review-actions{padding-block:9px}
+ .desk .compare:not(.big) .stage{padding-block:45px 12px;min-height:0}
+ .desk .compare:not(.big) .stage img{max-height:max(125px,calc(100dvh - 437px))}
+}
+@media(max-width:850px){
+ .desk .archive{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+ .desk .list{max-height:265px}
+ .desk .list>button{padding:10px 12px}
+ .desk .detail{overflow:visible}
+ .desk .review-actions{padding:12px;position:sticky;bottom:0}
+ .desk .pagehead{min-height:54px;padding:8px 0}
+ .desk .record-head{gap:5px}
+ .desk .record-head h2{font-size:15px}
+ .desk .record-head .tag{padding:3px 6px}
+ .desk .detail{padding:12px}
+ .desk .compare{margin-inline:0}
+ .desk .proofs{gap:5px}
+ .desk .review-actions button{padding-inline:10px}
+ .desk .compare:not(.big) .stage img{max-height:280px}
+}

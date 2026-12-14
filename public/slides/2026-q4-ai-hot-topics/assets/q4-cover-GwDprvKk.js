@@ -1,0 +1,1 @@
+var e=`/slides/2026-q4-ai-hot-topics/img/q4-cover.jpg`;export{e as t};

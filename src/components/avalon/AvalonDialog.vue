@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, useTemplateRef } from 'vue'
 
-defineProps<{ label: string, photo?: boolean }>()
+defineProps<{ label: string }>()
 defineEmits<{ close: [] }>()
 const dialog = useTemplateRef('dialog')
 onMounted(() => dialog.value?.showModal())
@@ -12,7 +12,7 @@ defineExpose({
 
 <template>
   <dialog
-    ref="dialog" :class="{ photo }" :aria-label="label"
+    ref="dialog" :aria-label="label"
     @click.self="dialog?.close()" @close="$emit('close')"
   >
     <div class="sheet">
@@ -52,14 +52,6 @@ dialog::backdrop { background: #18263673; backdrop-filter:blur(5px) }
   font-size: 18px;
 }
 .dismiss:hover { background: var(--wash) }
-.photo { background: transparent; overflow: visible; color: #fffdfa; box-shadow: none }
-.photo::backdrop { background: var(--veil) }
-.photo .sheet { width: min(88vw, max(75dvh, 520px), 960px); padding: 0 }
-.photo .dismiss { color: white; background: #12192180; border: 1px solid #ffffff40 }
-.photo .dismiss:hover { background:#121921cc }
-@media (min-width: 940px) {
-  .photo .dismiss { top: 0; right: -50px }
-}
 @media (max-width: 460px) {
   .sheet { padding: 26px 22px }
 }

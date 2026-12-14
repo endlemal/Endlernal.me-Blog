@@ -1,0 +1,104 @@
+/* Noto Serif CJK SC, subset for this essay. See /licenses/nav-serif.txt. */
+@font-face {
+  font-family: "Essay Song";
+  src: url('../assets/ai-and-work/serif-regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: "Essay Song";
+  src: url('../assets/ai-and-work/serif-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+.reader:has(.ai-essay) {
+  --song: "Essay Song", "Songti SC", "Noto Serif CJK SC", serif;
+  --seal: light-dark(#aa4931, #e69778);
+  --gutter: clamp(1.25rem, 5.5vw, 2.5rem);
+  --head-inset: clamp(1.25rem, 3.5vw, 3.5rem);
+  --board: clamp(6rem, 17vw, 8.35rem);
+  position: relative;
+  max-width: calc(42.75rem + 2 * var(--gutter));
+  padding: var(--head-inset) var(--gutter) 3rem;
+
+  .article-title {
+    margin-bottom: 2rem;
+    padding-bottom: 1.9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 {
+    color: var(--ink);
+    font: 700 clamp(1.75rem, 5vw, 2.35rem)/1.42 var(--song);
+    max-width: calc(100% - var(--board));
+    letter-spacing: .01em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .post-byline { margin-top: 1.2rem }
+}
+
+.prose > .ai-essay {
+  animation: none;
+  color: color-mix(in srgb, var(--ink) 85%, var(--blue));
+  font: 400 clamp(1.0625rem, 1rem + .25vw, 1.1875rem)/1.98 var(--song);
+  letter-spacing: .025em;
+  line-break: strict;
+  text-wrap: pretty;
+  p { margin: 1.18em 0 }
+  > p:first-of-type, blockquote + p, p:has(strong, + hr, + .coda) { text-wrap: balance }
+  cite { font-style: normal }
+  @media (min-width: 20rem) {
+    > p :is(cite, span) { white-space: nowrap }
+  }
+  strong { font-weight: 700; color: var(--ink) }
+  .shared-article { width: min(100%, 19rem); margin: 1.6em auto }
+  .shared-article img { display: block; width: 100%; height: auto; border-radius: .6rem }
+  blockquote {
+    border: none;
+    padding: 0;
+    margin: 1.5em auto;
+    text-align: center;
+    font-size: clamp(1.09rem, 4.8vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: .04em;
+    line-height: 1.75;
+    text-wrap: balance;
+    color: var(--caption);
+  }
+  blockquote p { margin: 0 }
+  blockquote span { color: var(--seal) }
+  hr {
+    margin: 2.3em auto;
+    border: 0;
+    overflow: visible;
+    width: 5.5em;
+    height: .5em;
+    background: linear-gradient(var(--line),var(--line)) left center / 39% 1px no-repeat,
+                linear-gradient(var(--line),var(--line)) right center / 39% 1px no-repeat;
+  }
+  hr::after {
+    content: "";
+    display: block;
+    width: .38em;
+    height: .38em;
+    margin: auto;
+    border: 1px solid var(--seal);
+    transform: rotate(45deg);
+  }
+  .coda {
+    color: var(--seal);
+    font-size: 1.65em;
+    font-weight: 700;
+    letter-spacing: .18em;
+    margin: 1.1em 0 1.6em;
+  }
+}
+
+@media (max-width: 42rem) {
+  .reader:has(.ai-essay) {
+    --board: clamp(5rem, 26vw, 7rem);
+    .article-title { margin-bottom: 1.4rem; padding-bottom: 1.35rem }
+    h1 { font-size: clamp(1.45rem, 7.5vw, 2rem) }
+    .post-byline { margin-top: 1rem }
+  }
+}

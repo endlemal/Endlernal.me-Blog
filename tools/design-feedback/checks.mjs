@@ -148,3 +148,54 @@ test('whole page groups a shared declaration and keeps derived changes separate'
   deepEqual(changes(snapshot('12px', [], {}), snapshot('14px', [], {})), [])
   deepEqual(changes(initial, initial), [])
 })
+
+test('management requires explicit panel requests and same-origin writes', async () => {
+  const { checkPanel } = (await server).module
+  const headers = { 'x-avalon-panel': '1' }
+  checkPanel({ method: 'GET', headers })
+  checkPanel({
+    method: 'POST',
+    headers: { ...headers, origin: 'http://oracle:3166' },
+  })
+  throws(() => checkPanel({ method: 'POST', headers }), { status: 403 })
+  throws(() => checkPanel({ method: 'GET', headers: {} }), { status: 403 })
+  throws(() => checkPanel({
+    method: 'GET',
+    headers: { ...headers, origin: 'https://example.org' },
+  }), { status: 403 })
+})
+
+test('review an existing record without altering the original or losing concurrent decisions', async (t) => {
+  const { getRecord, listRecords, save } = (await server).module
+  const { updateReview } = (await runnerImport('./tools/design-feedback/review.ts')).module
+  const dir = await mkdtemp(join(tmpdir(), 'review-test-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  deepEqual((await listRecords(dir)).rows, [])
+  const { id } = await save(entry, entry.version, dir)
+  const file = join(dir, id, 'feedback.json')
+  const initial = await readFile(file, 'utf8')
+  const item = await getRecord(dir, id)
+  equal(item.status, 'pending')
+  equal(item.request, undefined)
+  equal(item.checksum, undefined)
+  await rejects(getRecord(dir, '../outside'), { status: 404 })
+  await rejects(updateReview(dir, id, { revision: 0, status: 'accepted', note: '' }), { status: 400 })
+  const write = (revision, status, note = '') => updateReview(dir, id, { revision, status, note })
+  const competing = await Promise.allSettled([
+    write(0, 'withdrawn'),
+    write(0, 'withdrawn'),
+  ])
+  equal(competing.filter(r => r.status === 'fulfilled').length, 1)
+  equal(competing.find(r => r.status === 'rejected').reason.status, 409)
+  await write(1, 'pending')
+  await write(2, 'implemented')
+  await write(3, 'accepted', '验收意见')
+  equal((await listRecords(dir)).rows[0].status, 'accepted')
+  await write(4, 'pending')
+  const updated = await getRecord(dir, id)
+  equal(updated.events.length, 5)
+  equal(updated.events[3].note, '验收意见')
+  equal(updated.status, 'pending')
+  equal(await readFile(file, 'utf8'), initial)
+  equal((await stat(join(dir, id, 'review-1.json'))).mode & 0o777, 0o600)
+})

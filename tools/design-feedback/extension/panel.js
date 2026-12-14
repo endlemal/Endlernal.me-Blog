@@ -378,6 +378,7 @@ $('save').onclick = async () => {
     $('workspace').hidden = true
     $('receipt').hidden = false
     $('number').textContent = id
+    $('review').href = `http://oracle:3166/design/feedback.html#history/${id}`
     $('message').value = `请读取 my-blog 设计反馈 ${id}，${$('scope').value === '仅供讨论'
       ? '先评估，不改源码。'
       : '核对影响范围，按批注落实并验证。'}`
